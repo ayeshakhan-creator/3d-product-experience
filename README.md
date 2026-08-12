@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 3D Product Experience
 
-## Getting Started
+An interactive 3D product configurator built with Next.js, TypeScript, React Three Fiber, and Three.js.
 
-First, run the development server:
+## What I Built
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+I built a responsive 3D product experience where users can explore a product directly in the browser.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Users can:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+* Rotate the 3D product using drag/touch interaction
+* Zoom in and out
+* Change the product material color
+* Reset the product color
+* Use the experience on desktop and mobile devices
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Tech Stack
 
-## Learn More
+* Next.js
+* TypeScript
+* React Three Fiber
+* Three.js
+* React Three Drei
+* Tailwind CSS
 
-To learn more about Next.js, take a look at the following resources:
+## Interaction
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The main interaction beyond orbit controls is the product color configurator. Selecting a color immediately updates the 3D product material.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The 3D viewer also supports rotation and zoom through mouse and touch controls.
 
-## Deploy on Vercel
+## Performance Note
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The scene uses lightweight procedural geometry instead of a large external 3D model. This keeps the asset size small and avoids unnecessary model-loading overhead.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The Canvas uses a limited device pixel ratio to reduce GPU workload, while the responsive layout keeps the experience usable on smaller screens.
+
+The production build was tested successfully with `npm run build`.
+
+## Accessibility & Reduced Motion
+
+The interface includes keyboard-focusable controls and accessible color button labels.
+
+A reduced-motion media query is included to minimize unnecessary animation for users who prefer reduced motion.
+
+A Canvas fallback message is also provided for devices where the 3D experience is unavailable.
+
+## Future Improvements
+
+With more time, I would add:
+
+* A real optimized GLB product model
+* More material customization options
+* Product part swapping
+* Environment lighting presets
+* Improved loading states
+* More detailed mobile performance testing
+
+## Live Demo
+
+https://3d-product-experience-rho.vercel.app
+
+## Repository
+
+https://github.com/ayeshakhan-creator/3d-product-experience
