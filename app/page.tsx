@@ -1,69 +1,141 @@
-import Image from "next/image";
+"use client";
+
+import { Canvas } from "@react-three/fiber";
+import { OrbitControls } from "@react-three/drei";
+import { useState } from "react";
+
+function Product({ color }: { color: string }) {
+  return (
+    <group>
+      {/* Main product body */}
+      <mesh castShadow>
+        <cylinderGeometry args={[1.5, 1.5, 2.8, 64]} />
+        <meshStandardMaterial
+          color={color}
+          metalness={0.25}
+          roughness={0.3}
+        />
+      </mesh>
+
+      {/* Top */}
+      <mesh position={[0, 1.5, 0]} castShadow>
+        <cylinderGeometry args={[1.25, 1.25, 0.25, 64]} />
+        <meshStandardMaterial
+          color="#eeeeee"
+          metalness={0.5}
+          roughness={0.2}
+        />
+      </mesh>
+
+      {/* Bottom */}
+      <mesh position={[0, -1.5, 0]} castShadow>
+        <cylinderGeometry args={[1.3, 1.3, 0.2, 64]} />
+        <meshStandardMaterial
+          color="#222222"
+          metalness={0.4}
+          roughness={0.3}
+        />
+      </mesh>
+    </group>
+  );
+}
 
 export default function Home() {
+  const [color, setColor] = useState("#7c3aed");
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main className="min-h-screen bg-slate-950 text-white">
+      <section className="mx-auto flex min-h-screen max-w-7xl flex-col items-center justify-center px-6 py-10 lg:flex-row lg:gap-12">
+        
+        {/* Text + Controls */}
+        <div className="z-10 w-full max-w-md text-center lg:text-left">
+          <p className="mb-3 text-sm font-medium uppercase tracking-[0.3em] text-violet-400">
+            3D Product Experience
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+
+          <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
+            Customize Your Product
+          </h1>
+
+          <p className="mt-5 text-slate-400">
+            Explore the product in 3D. Rotate, zoom, and change its color
+            using the controls below.
+          </p>
+
+          <div className="mt-8">
+            <p className="mb-3 text-sm font-medium text-slate-300">
+              Choose a color
+            </p>
+
+            <div className="flex justify-center gap-3 lg:justify-start">
+              {[
+                "#7c3aed",
+                "#2563eb",
+                "#ec4899",
+                "#16a34a",
+                "#f97316",
+                "#111827",
+              ].map((item) => (
+                <button
+                  key={item}
+                  onClick={() => setColor(item)}
+                  aria-label={`Change product color to ${item}`}
+                  className={`h-10 w-10 rounded-full border-2 transition-transform hover:scale-110 ${
+                    color === item
+                      ? "border-white scale-110"
+                      : "border-slate-600"
+                  }`}
+                  style={{ backgroundColor: item }}
+                />
+              ))}
+            </div>
+          </div>
+
+          <button
+            onClick={() => setColor("#7c3aed")}
+            className="mt-6 rounded-full border border-slate-700 px-5 py-2 text-sm text-slate-300 transition hover:bg-slate-800"
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+            Reset Color
+          </button>
+        </div>
+
+        {/* 3D Scene */}
+        <div className="mt-8 h-[450px] w-full max-w-2xl overflow-hidden rounded-3xl border border-slate-800 bg-slate-900 shadow-2xl lg:mt-0">
+          <Canvas
+            shadows
+            camera={{ position: [0, 1, 7], fov: 45 }}
+            dpr={[1, 1.5]}
+          >
+            <ambientLight intensity={1.2} />
+
+            <directionalLight
+              position={[5, 6, 5]}
+              intensity={2}
+              castShadow
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+            <pointLight position={[-4, 2, 3]} intensity={1.5} />
+
+            <Product color={color} />
+
+            <OrbitControls
+              enablePan={false}
+              minDistance={4}
+              maxDistance={9}
+              enableDamping
+            />
+
+            <mesh
+              rotation={[-Math.PI / 2, 0, 0]}
+              position={[0, -1.7, 0]}
+              receiveShadow
+            >
+              <planeGeometry args={[10, 10]} />
+              <shadowMaterial opacity={0.25} />
+            </mesh>
+          </Canvas>
         </div>
-      </main>
-    </div>
+      </section>
+    </main>
   );
 }
